@@ -146,8 +146,13 @@ static pfunc value(struct jv_parser* p, jv val) {
 static void push(struct jv_parser* p, jv v) {
   assert(p->stackpos <= p->stacklen);
   if (p->stackpos == p->stacklen) {
-    p->stacklen = p->stacklen * 2 + 10;
-    p->stack = jv_mem_realloc(p->stack, p->stacklen * sizeof(jv));
+    int newlen = p->stacklen * 2 + 10;
+    jv *newstack = (jv *)jv_mem_alloc(newlen * sizeof(jv));
+    for (int i = 0; i < p->stackpos; i++)
+      newstack[i] = p->stack[i];
+    jv_mem_free(p->stack);
+    p->stack = newstack;
+    p->stacklen = newlen;
   }
   assert(p->stackpos < p->stacklen);
   p->stack[p->stackpos++] = v;

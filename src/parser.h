@@ -176,7 +176,7 @@ struct lexer_param;
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-union YYSTYPE
+struct YYSTYPE
 {
 #line 32 "src/parser.y"
 
@@ -186,7 +186,7 @@ union YYSTYPE
 #line 187 "src/parser.h"
 
 };
-typedef union YYSTYPE YYSTYPE;
+typedef struct YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define YYSTYPE_IS_DECLARED 1
 #endif

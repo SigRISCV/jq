@@ -36,7 +36,7 @@ typedef struct {
   unsigned char pad_;
   unsigned short offset;  /* array offsets */
   int size;
-  union {
+  struct {
     struct jv_refcnt* ptr;
     double number;
   } u;
